@@ -1,0 +1,183 @@
+﻿@model Parcial1.Models.Estudiante
+
+@{
+    ViewData["Title"] = "Registro de Estudiantes";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Registro de Estudiantes</title>
+
+    <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f2f2f2;
+            }
+
+            .contenedor {
+                width: 500px;
+                margin: 40px auto;
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0 0 10px #aaa;
+            }
+
+            h2 {
+                text-align: center;
+            }
+
+            label {
+                display: block;
+                margin-top: 15px;
+                font-weight: bold;
+            }
+
+            input, select {
+                width: 100%;
+                padding: 10px;
+                margin-top: 5px;
+                box-sizing: border-box;
+            }
+
+            button {
+                width: 100%;
+                margin-top: 20px;
+                padding: 12px;
+                background-color: #333;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+                button:hover {
+                    background-color: #555;
+                }
+
+            .boton-consultar {
+                display: block;
+                width: 100%;
+                margin-top: 10px;
+                padding: 12px;
+                background-color: #0069d9;
+                color: white;
+                text-align: center;
+                text-decoration: none;
+                box-sizing: border-box;
+            }
+
+                .boton-consultar:hover {
+                    background-color: #0056b3;
+                }
+
+            .mensaje {
+                background-color: #d4edda;
+                padding: 10px;
+                margin-bottom: 15px;
+            }
+
+            .error {
+                background-color: #f8d7da;
+                padding: 10px;
+                margin-bottom: 15px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>Registro de Estudiantes</h2>
+
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="mensaje">
+                @TempData["Mensaje"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="error">
+                @TempData["Error"]
+            </div>
+        }
+
+        <form asp-controller="Estudiantes"
+              asp-action="Registrar"
+              method="post">
+
+            <label>Carné</label>
+            <input asp-for="Carne"
+                   type="text"
+                   required />
+
+            <label>Nombres</label>
+            <input asp-for="Nombres"
+                   type="text"
+                   required />
+
+            <label>Apellidos</label>
+            <input asp-for="Apellidos"
+                   type="text"
+                   required />
+
+            <label>Correo</label>
+            <input asp-for="Correo"
+                   type="email"
+                   required />
+
+            <label>Carrera</label>
+
+            <select asp-for="Carrera" required>
+
+                <option value="">
+                    Seleccione una carrera
+                </option>
+
+                <option value="Ingeniería en Sistemas">
+                    Ingeniería en Sistemas
+                </option>
+
+                <option value="Ingeniería Industrial">
+                    Ingeniería Industrial
+                </option>
+
+                <option value="Administración de Empresas">
+                    Administración de Empresas
+                </option>
+
+                <option value="Contaduría Pública">
+                    Contaduría Pública
+                </option>
+
+                <option value="Psicología">
+                    Psicología
+                </option>
+
+            </select>
+
+            <label>Teléfono</label>
+            <input asp-for="Telefono"
+                   type="number"
+                   required />
+
+            <button type="submit">
+                Registrar Estudiante
+            </button>
+
+        </form>
+
+        <a asp-controller="Estudiantes"
+           asp-action="Consultar"
+           class="boton-consultar">
+            Consultar Estudiantes
+        </a>
+
+    </div>
+
+</body>
+</html>
